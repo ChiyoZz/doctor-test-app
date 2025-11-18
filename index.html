@@ -1,34 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Doctor Test Database</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCR Price List</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="container">
+    <h2>PCR Price List</h2>
 
-<h2>Doctor Test Database</h2>
+    <input type="text" id="searchInput" placeholder="Search clinic, PCR, price..." onkeyup="searchTable()">
 
-<input type="text" id="searchInput" placeholder="Search doctor / test / price..." onkeyup="searchTable()">
+    <div id="form">
+        <input type="text" id="clinicName" placeholder="Clinic / Doctor">
+        <input type="text" id="hbv" placeholder="HBV PCR">
+        <input type="number" id="price1" placeholder="Price">
+        <input type="text" id="hcv" placeholder="HCV PCR">
+        <input type="number" id="price2" placeholder="Price">
+        <button onclick="addRecord()">Add</button>
+    </div>
 
-<div id="form">
-    <input type="text" id="doctorName" placeholder="Doctor Name">
-    <input type="text" id="testName" placeholder="Test Name">
-    <input type="number" id="price" placeholder="Price">
-    <button onclick="addRecord()">Add</button>
+    <table id="dataTable">
+        <thead>
+            <tr>
+                <th>Clinic / Doctor</th>
+                <th>HBV PCR</th>
+                <th>Price</th>
+                <th>HCV PCR</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
 </div>
-
-<table id="dataTable">
-    <thead>
-        <tr>
-            <th>Doctor Name</th>
-            <th>Test</th>
-            <th>Price</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody id="tableBody"></tbody>
-</table>
 
 <script src="app.js"></script>
 </body>

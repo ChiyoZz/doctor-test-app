@@ -7,12 +7,14 @@ function loadTable() {
     data.forEach((item, index) => {
         tbody.innerHTML += `
             <tr>
-                <td>${item.doctor}</td>
-                <td>${item.test}</td>
-                <td>${item.price}</td>
-                <td>
-                    <button onclick="editRecord(${index})">Edit</button>
-                    <button onclick="deleteRecord(${index})">Delete</button>
+                <td data-label="Clinic / Doctor">${item.clinic}</td>
+                <td data-label="HBV PCR">${item.hbv}</td>
+                <td data-label="Price">${item.price1}</td>
+                <td data-label="HCV PCR">${item.hcv}</td>
+                <td data-label="Price">${item.price2}</td>
+                <td data-label="Action">
+                    <button class="action-btn edit-btn" onclick="editRecord(${index})">Edit</button>
+                    <button class="action-btn delete-btn" onclick="deleteRecord(${index})">Delete</button>
                 </td>
             </tr>
         `;
@@ -20,31 +22,43 @@ function loadTable() {
 }
 
 function addRecord() {
-    const doctor = document.getElementById("doctorName").value;
-    const test = document.getElementById("testName").value;
-    const price = document.getElementById("price").value;
+    const clinic = document.getElementById("clinicName").value;
+    const hbv = document.getElementById("hbv").value;
+    const price1 = document.getElementById("price1").value;
+    const hcv = document.getElementById("hcv").value;
+    const price2 = document.getElementById("price2").value;
 
-    if (!doctor || !test || !price) {
+    if (!clinic || !hbv || !price1 || !hcv || !price2) {
         alert("Please fill all fields");
         return;
     }
 
-    data.push({ doctor, test, price });
+    data.push({ clinic, hbv, price1, hcv, price2 });
     saveData();
     loadTable();
 
-    document.getElementById("doctorName").value = "";
-    document.getElementById("testName").value = "";
-    document.getElementById("price").value = "";
+    document.getElementById("clinicName").value = "";
+    document.getElementById("hbv").value = "";
+    document.getElementById("price1").value = "";
+    document.getElementById("hcv").value = "";
+    document.getElementById("price2").value = "";
 }
 
 function editRecord(index) {
-    let newDoctor = prompt("Edit doctor name:", data[index].doctor);
-    let newTest = prompt("Edit test name:", data[index].test);
-    let newPrice = prompt("Edit price:", data[index].price);
+    let newClinic = prompt("Edit Clinic / Doctor:", data[index].clinic);
+    let newHbv = prompt("Edit HBV PCR:", data[index].hbv);
+    let newPrice1 = prompt("Edit Price 1:", data[index].price1);
+    let newHcv = prompt("Edit HCV PCR:", data[index].hcv);
+    let newPrice2 = prompt("Edit Price 2:", data[index].price2);
 
-    if (newDoctor && newTest && newPrice) {
-        data[index] = { doctor: newDoctor, test: newTest, price: newPrice };
+    if (newClinic && newHbv && newPrice1 && newHcv && newPrice2) {
+        data[index] = {
+            clinic: newClinic,
+            hbv: newHbv,
+            price1: newPrice1,
+            hcv: newHcv,
+            price2: newPrice2
+        };
         saveData();
         loadTable();
     }
@@ -69,11 +83,11 @@ function searchTable() {
 }
 
 function saveData() {
-    localStorage.setItem("doctorTestData", JSON.stringify(data));
+    localStorage.setItem("clinicTestData", JSON.stringify(data));
 }
 
 function loadData() {
-    let stored = localStorage.getItem("doctorTestData");
+    let stored = localStorage.getItem("clinicTestData");
     if (stored) data = JSON.parse(stored);
     loadTable();
 }
